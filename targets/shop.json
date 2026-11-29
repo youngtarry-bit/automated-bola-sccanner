@@ -1,0 +1,16 @@
+{
+  "base_url": "http://127.0.0.1:5000",
+  "login": {"path": "/api/login", "token_field": "token"},
+  "users": {
+    "alice": {"username": "alice", "password": "alice-pw"},
+    "bob":   {"username": "bob",   "password": "bob-pw"}
+  },
+  "endpoints": [
+    {"name": "Read order",     "method": "GET", "path": "/api/orders/{id}",         "ids_from": "/api/orders",    "id_field": "id"},
+    {"name": "Modify order",   "method": "PUT", "path": "/api/orders/{id}",         "ids_from": "/api/orders",    "id_field": "id",
+     "body": {"shipping_address": "{MARKER}"}, "verify_path": "/api/orders/{id}"},
+    {"name": "Order invoice",  "method": "GET", "path": "/api/orders/{id}/invoice", "ids_from": "/api/orders",    "id_field": "id"},
+    {"name": "User profile",   "method": "GET", "path": "/api/users/{id}/profile",  "ids_from": "/api/me",        "id_field": "id"},
+    {"name": "Read address",   "method": "GET", "path": "/api/addresses/{id}",      "ids_from": "/api/addresses", "id_field": "id"}
+  ]
+}

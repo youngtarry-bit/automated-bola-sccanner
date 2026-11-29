@@ -1,0 +1,18 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "VulnShop", "version": "1.0"},
+  "servers": [{"url": "http://127.0.0.1:5000"}],
+  "paths": {
+    "/api/me": {"get": {}},
+    "/api/orders": {"get": {}},
+    "/api/orders/{orderId}": {
+      "get": {},
+      "put": {"requestBody": {"content": {"application/json": {"schema": {
+        "type": "object", "properties": {"shipping_address": {"type": "string"}}}}}}}
+    },
+    "/api/orders/{orderId}/invoice": {"get": {}},
+    "/api/users/{userId}/profile": {"get": {}},
+    "/api/addresses": {"get": {}},
+    "/api/addresses/{addressId}": {"get": {}}
+  }
+}

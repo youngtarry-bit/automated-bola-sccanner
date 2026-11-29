@@ -1,0 +1,52 @@
+name: bola-scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pytest tests -v
+
+  scan-demo:
+    # Scans the deliberately vulnerable VulnShop, so findings are EXPECTED here.
+    # The scan step is non-blocking; the tests job is what guards scanner accuracy.
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Start VulnShop
+        run: |
+          python shop/app.py > shop.log 2>&1 &
+          for i in $(seq 1 20); do
+            curl -sf http://127.0.0.1:5000/api/products && break || sleep 1
+          done
+      - name: Run BOLA scan
+        continue-on-error: true
+        run: python scanner/bola_scan.py targets/shop.json --json report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bola-report
+          path: report.json
+
+  # To gate a REAL staging API, copy scan-demo, point it at your own
+  # targets/*.json, and remove `continue-on-error` so findings fail the build.
