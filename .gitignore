@@ -3,3 +3,12 @@ __pycache__/
 *.pyc
 .pytest_cache/
 report.json
+# crAPI local environment
+crAPI-main/
+crapi.zip
+crapi-report.json
+targets/crapi.json
+targets/crapi-openapi.json
+
+# Local editor settings
+.vscode/
